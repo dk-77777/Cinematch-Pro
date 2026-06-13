@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- Meta tags para SEO e responsividade -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CineMatch Pro – Sua videoteca pessoal. Veja todos os filmes cadastrados, trailers e estatísticas de tempo assistido." />
+  <meta name="keywords" content="videoteca, catalogo filmes, trailers, estatísticas" />
+  <meta name="author" content="CineMatch Pro" />
+  <meta property="og:title" content="CineMatch Pro – Videoteca" />
+  <meta property="og:description" content="Veja sua coleção de filmes com trailers e estatísticas." />
+  <title>CineMatch Pro – Videoteca</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== CABEÇALHO E NAVEGAÇÃO ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <!-- Logo da aplicação -->
+      <a href="index.html" class="logo" aria-label="CineMatch Pro – Página Inicial">
+        <span class="logo-icon">🎬</span>
+        <span class="logo-text">CineMatch <strong>Pro</strong></span>
+      </a>
+
+      <!-- Navegação principal -->
+      <nav class="main-nav" aria-label="Navegação principal">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Cadastro</a></li>
+          <li><a href="catalogo.html" class="nav-link active">Videoteca</a></li>
+          <li>
+            <a
+              href="https://www.imdb.com/chart/top/"
+              class="nav-link nav-link--highlight"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Abrir Top 250 IMDb em nova aba"
+            >Sugestões ↗</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== CONTEÚDO PRINCIPAL ===== -->
+  <main class="main-content">
+    <div class="container">
+
+      <!-- Título da seção -->
+      <section class="hero-section hero-section--catalog" aria-labelledby="catalog-title">
+        <h1 id="catalog-title" class="hero-title">Minha Videoteca</h1>
+        <p class="hero-subtitle">Todos os filmes da sua coleção, com trailers e estatísticas.</p>
+      </section>
+
+      <!-- Layout principal: catálogo + painel lateral -->
+      <div class="catalog-layout">
+
+        <!-- ===== PAINEL LATERAL DE ESTATÍSTICAS ===== -->
+        <aside class="stats-panel" aria-labelledby="stats-title">
+          <h2 id="stats-title" class="stats-panel__title">
+            <span aria-hidden="true">📊</span> Estatísticas
+          </h2>
+
+          <!-- Card: Total de filmes -->
+          <section class="stat-card" aria-labelledby="stat-total">
+            <div class="stat-card__icon" aria-hidden="true">🎞️</div>
+            <div class="stat-card__info">
+              <span id="stat-total" class="stat-card__label">Total de Filmes</span>
+              <strong id="total-filmes" class="stat-card__value">0</strong>
+            </div>
+          </section>
+
+          <!-- Card: Minutos totais -->
+          <section class="stat-card" aria-labelledby="stat-minutos">
+            <div class="stat-card__icon" aria-hidden="true">⏱️</div>
+            <div class="stat-card__info">
+              <span id="stat-minutos" class="stat-card__label">Minutos Assistidos</span>
+              <strong id="total-minutos" class="stat-card__value">0</strong>
+            </div>
+          </section>
+
+          <!-- Card: Horas totais (calculado) -->
+          <section class="stat-card" aria-labelledby="stat-horas">
+            <div class="stat-card__icon" aria-hidden="true">🕐</div>
+            <div class="stat-card__info">
+              <span id="stat-horas" class="stat-card__label">Horas Assistidas</span>
+              <strong id="total-horas" class="stat-card__value">0h 0min</strong>
+            </div>
+          </section>
+
+          <!-- Card: Gênero mais frequente -->
+          <section class="stat-card" aria-labelledby="stat-genero">
+            <div class="stat-card__icon" aria-hidden="true">🏆</div>
+            <div class="stat-card__info">
+              <span id="stat-genero" class="stat-card__label">Gênero Favorito</span>
+              <strong id="genero-favorito" class="stat-card__value stat-card__value--sm">—</strong>
+            </div>
+          </section>
+
+          <!-- Botão para limpar acervo -->
+          <button id="btn-limpar" class="btn btn--danger btn--full" aria-label="Remover todos os filmes do acervo">
+            🗑️ Limpar Acervo
+          </button>
+
+          <!-- Link para adicionar mais filmes -->
+          <a href="index.html" class="btn btn--outline btn--full">
+            + Adicionar Filme
+          </a>
+        </aside>
+
+        <!-- ===== CATÁLOGO DE FILMES ===== -->
+        <section class="catalog-section" aria-labelledby="catalog-list-title">
+          <h2 id="catalog-list-title" class="sr-only">Lista de Filmes</h2>
+
+          <!-- Barra de busca e filtro -->
+          <div class="catalog-controls">
+            <div class="search-wrapper">
+              <label for="busca" class="sr-only">Buscar filme por título</label>
+              <input
+                type="search"
+                id="busca"
+                class="form-input search-input"
+                placeholder="🔍  Buscar por título..."
+                aria-label="Buscar filmes"
+              />
+            </div>
+            <div class="filter-wrapper">
+              <label for="filtro-genero" class="sr-only">Filtrar por gênero</label>
+              <select id="filtro-genero" class="form-input form-select filter-select" aria-label="Filtrar por gênero">
+                <option value="">Todos os gêneros</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Grade de cards de filmes (renderizada dinamicamente pelo JS) -->
+          <div id="catalog-grid" class="catalog-grid" role="list" aria-live="polite" aria-label="Filmes cadastrados">
+            <!-- Os cards são inseridos aqui por display.js -->
+          </div>
+
+          <!-- Estado vazio: exibido quando não há filmes -->
+          <div id="empty-state" class="empty-state" hidden aria-live="polite">
+            <div class="empty-state__icon" aria-hidden="true">🎭</div>
+            <h3 class="empty-state__title">Sua videoteca está vazia</h3>
+            <p class="empty-state__text">
+              Comece adicionando filmes à sua coleção.
+            </p>
+            <a href="index.html" class="btn btn--primary">Cadastrar Primeiro Filme</a>
+          </div>
+
+          <!-- Estado sem resultados na busca -->
+          <div id="no-results" class="empty-state" hidden aria-live="polite">
+            <div class="empty-state__icon" aria-hidden="true">🔍</div>
+            <h3 class="empty-state__title">Nenhum resultado encontrado</h3>
+            <p class="empty-state__text">Tente buscar por outro título ou limpar o filtro.</p>
+          </div>
+
+        </section>
+
+      </div><!-- /.catalog-layout -->
+    </div><!-- /.container -->
+  </main>
+
+  <!-- ===== RODAPÉ ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-text">
+        <span class="footer-logo">🎬 CineMatch Pro</span> — Sua videoteca pessoal.
+      </p>
+      <p class="footer-copy">Feito com ❤️ para amantes do cinema.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts: main.js carrega a classe Filme, display.js renderiza o catálogo -->
+  <script src="main.js"></script>
+  <script src="display.js"></script>
+
+</body>
+</html>

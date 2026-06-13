@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- Meta tags para SEO e responsividade -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CineMatch Pro – Gerencie sua videoteca pessoal. Cadastre filmes, visualize capas e assista trailers." />
+  <meta name="keywords" content="filmes, videoteca, catalogo, cinema, trailers" />
+  <meta name="author" content="CineMatch Pro" />
+  <meta property="og:title" content="CineMatch Pro – Cadastro de Filmes" />
+  <meta property="og:description" content="Adicione novos filmes à sua videoteca pessoal." />
+  <title>CineMatch Pro – Cadastro de Filmes</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== CABEÇALHO E NAVEGAÇÃO ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <!-- Logo da aplicação -->
+      <a href="index.html" class="logo" aria-label="CineMatch Pro – Página Inicial">
+        <span class="logo-icon">🎬</span>
+        <span class="logo-text">CineMatch <strong>Pro</strong></span>
+      </a>
+
+      <!-- Navegação principal -->
+      <nav class="main-nav" aria-label="Navegação principal">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link active">Cadastro</a></li>
+          <li><a href="catalogo.html" class="nav-link">Videoteca</a></li>
+          <li>
+            <a
+              href="https://www.imdb.com/chart/top/"
+              class="nav-link nav-link--highlight"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Abrir Top 250 IMDb em nova aba"
+            >Sugestões ↗</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== CONTEÚDO PRINCIPAL ===== -->
+  <main class="main-content">
+    <div class="container">
+
+      <!-- Hero da página de cadastro -->
+      <section class="hero-section" aria-labelledby="hero-title">
+        <h1 id="hero-title" class="hero-title">Adicione um Filme à sua Coleção</h1>
+        <p class="hero-subtitle">Cadastre título, gênero, duração e trailer para montar sua videoteca perfeita.</p>
+      </section>
+
+      <!-- Layout de duas colunas: formulário + dica -->
+      <section class="form-layout" aria-labelledby="form-title">
+
+        <!-- Formulário de cadastro -->
+        <article class="form-card">
+          <h2 id="form-title" class="form-card__title">
+            <span class="form-card__icon">📽️</span> Cadastrar Filme
+          </h2>
+
+          <!-- Área de mensagem de feedback (sucesso / erro) -->
+          <div id="feedback-msg" class="feedback-msg" role="alert" aria-live="polite" hidden></div>
+
+          <form id="movie-form" class="movie-form" novalidate>
+
+            <!-- Campo: Título -->
+            <div class="form-group">
+              <label for="titulo" class="form-label">Título do Filme <span class="required">*</span></label>
+              <input
+                type="text"
+                id="titulo"
+                name="titulo"
+                class="form-input"
+                placeholder="Ex: Interestelar"
+                required
+                maxlength="120"
+                aria-describedby="titulo-hint"
+              />
+              <span id="titulo-hint" class="form-hint">Nome completo do filme.</span>
+            </div>
+
+            <!-- Campo: Gênero -->
+            <div class="form-group">
+              <label for="genero" class="form-label">Gênero <span class="required">*</span></label>
+              <select id="genero" name="genero" class="form-input form-select" required>
+                <option value="" disabled selected>Selecione o gênero</option>
+                <option value="Ação">Ação</option>
+                <option value="Aventura">Aventura</option>
+                <option value="Animação">Animação</option>
+                <option value="Comédia">Comédia</option>
+                <option value="Drama">Drama</option>
+                <option value="Fantasia">Fantasia</option>
+                <option value="Ficção Científica">Ficção Científica</option>
+                <option value="Horror">Horror</option>
+                <option value="Romance">Romance</option>
+                <option value="Suspense">Suspense</option>
+                <option value="Documentário">Documentário</option>
+                <option value="Outro">Outro</option>
+              </select>
+            </div>
+
+            <!-- Campo: Duração -->
+            <div class="form-group">
+              <label for="duracao" class="form-label">Duração (minutos) <span class="required">*</span></label>
+              <input
+                type="number"
+                id="duracao"
+                name="duracao"
+                class="form-input"
+                placeholder="Ex: 169"
+                required
+                min="1"
+                max="600"
+                aria-describedby="duracao-hint"
+              />
+              <span id="duracao-hint" class="form-hint">Informe a duração em minutos.</span>
+            </div>
+
+            <!-- Campo: URL da capa -->
+            <div class="form-group">
+              <label for="capa" class="form-label">URL da Capa <span class="required">*</span></label>
+              <input
+                type="url"
+                id="capa"
+                name="capa"
+                class="form-input"
+                placeholder="https://exemplo.com/capa.jpg"
+                required
+                aria-describedby="capa-hint"
+              />
+              <span id="capa-hint" class="form-hint">Link direto para a imagem de capa do filme.</span>
+            </div>
+
+            <!-- Campo: ID do YouTube -->
+            <div class="form-group">
+              <label for="youtube" class="form-label">ID do Vídeo YouTube <span class="required">*</span></label>
+              <input
+                type="text"
+                id="youtube"
+                name="youtube"
+                class="form-input"
+                placeholder="Ex: zSWdZVtXT7E"
+                required
+                maxlength="20"
+                aria-describedby="youtube-hint"
+              />
+              <span id="youtube-hint" class="form-hint">
+                O ID está na URL do YouTube após <code>v=</code>. Ex: youtube.com/watch?v=<strong>zSWdZVtXT7E</strong>
+              </span>
+            </div>
+
+            <!-- Botão de envio -->
+            <button type="submit" class="btn btn--primary btn--full">
+              <span>Salvar Filme</span>
+            </button>
+
+          </form>
+        </article>
+
+        <!-- Painel lateral com dica de uso -->
+        <aside class="info-panel" aria-labelledby="info-title">
+          <h2 id="info-title" class="info-panel__title">Como Usar</h2>
+
+          <section class="info-step">
+            <div class="info-step__number">1</div>
+            <div>
+              <h3 class="info-step__heading">Preencha o formulário</h3>
+              <p class="info-step__text">Adicione o título, gênero, duração, URL da capa e o ID do trailer no YouTube.</p>
+            </div>
+          </section>
+
+          <section class="info-step">
+            <div class="info-step__number">2</div>
+            <div>
+              <h3 class="info-step__heading">Salve o filme</h3>
+              <p class="info-step__text">Clique em <strong>Salvar Filme</strong>. Os dados ficam armazenados localmente no seu navegador.</p>
+            </div>
+          </section>
+
+          <section class="info-step">
+            <div class="info-step__number">3</div>
+            <div>
+              <h3 class="info-step__heading">Acesse a Videoteca</h3>
+              <p class="info-step__text">Vá até a aba <strong>Videoteca</strong> para ver seus filmes com trailers e estatísticas.</p>
+            </div>
+          </section>
+
+          <section class="info-step">
+            <div class="info-step__number">4</div>
+            <div>
+              <h3 class="info-step__heading">Descubra novos filmes</h3>
+              <p class="info-step__text">Use a aba <strong>Sugestões</strong> para explorar o Top 250 do IMDb e inspirar-se.</p>
+            </div>
+          </section>
+
+          <!-- Dica sobre o ID do YouTube -->
+          <div class="youtube-tip">
+            <h3 class="youtube-tip__title">💡 Como achar o ID do YouTube</h3>
+            <p class="youtube-tip__text">
+              Na URL <code>youtube.com/watch?v=<mark>zSWdZVtXT7E</mark></code>,
+              o ID é a parte após <code>v=</code>.
+            </p>
+          </div>
+        </aside>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- ===== RODAPÉ ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-text">
+        <span class="footer-logo">🎬 CineMatch Pro</span> — Sua videoteca pessoal.
+      </p>
+      <p class="footer-copy">Feito com ❤️ para amantes do cinema.</p>
+    </div>
+  </footer>
+
+  <!-- Script principal -->
+  <script src="main.js"></script>
+
+</body>
+</html>
